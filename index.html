@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microservice IA : Python 3 + FastAPI + PyMySQL</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <p class="label">Recherche informatique</p>
+    <h1>Microservice IA</h1>
+    <p class="sous-titre">Python 3 · FastAPI · PyMySQL</p>
+  </header>
+
+  <nav>
+    <a href="#definition">Définition</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#fonctionnement">Fonctionnement</a>
+    <a href="#avantages">Avantages / Inconvénients</a>
+    <a href="#usages">Cas d'usage</a>
+    <a href="#importance">Importance</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+
+  <main>
+
+    <!-- Section 1 : Définition -->
+    <section id="definition">
+      <span class="numero">01</span>
+      <h2>Définition</h2>
+
+      <div class="type-bloc">
+        <div class="type-entete">
+          <span class="type-icone"><i class="fa-solid fa-puzzle-piece"></i></span>
+          <div><h3>Microservice</h3></div>
+        </div>
+        <p>
+          Un <strong>microservice</strong> est une petite application indépendante qui accomplit
+          une seule tâche précise au sein d'un système plus grand. Plutôt que d'avoir un seul
+          programme qui fait tout (architecture monolithique), on découpe l'application en
+          plusieurs petits services autonomes qui communiquent entre eux via des appels réseau (API).
+        </p>
+      </div>
+
+      <div class="type-bloc">
+        <div class="type-entete">
+          <span class="type-icone"><i class="fa-solid fa-robot"></i></span>
+          <div><h3>Microservice IA</h3></div>
+        </div>
+        <p>
+          Un <strong>microservice IA</strong> est un microservice dont la tâche est liée à
+          l'intelligence artificielle : prédiction, classification, détection d'anomalies,
+          traitement du langage naturel, reconnaissance d'images, etc. Il expose ses fonctionnalités
+          via une API que d'autres applications peuvent appeler simplement.
+        </p>
+      </div>
+
+      <div class="type-bloc">
+        <div class="type-entete">
+          <span class="type-icone"><i class="fa-brands fa-python"></i></span>
+          <div><h3>Python 3 + FastAPI + PyMySQL</h3></div>
+        </div>
+        <p>
+          C'est une combinaison technologique très populaire pour construire ce type de service :
+          <strong>Python 3</strong> pour le code et les modèles IA, <strong>FastAPI</strong>
+          pour créer l'API web rapidement, et <strong>PyMySQL</strong> pour communiquer avec
+          une base de données MySQL.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2 : Architecture -->
+    <section id="architecture">
+      <span class="numero">02</span>
+      <h2>Architecture</h2>
+      <p>
+        Un microservice IA avec cette stack suit une architecture en couches bien définie :
+      </p>
+
+      <div class="cartes">
+        <div class="carte">
+          <h3><i class="fa-solid fa-arrow-right-to-bracket"></i> Couche Entrée</h3>
+          <p>Le client (app web, mobile…) envoie une requête HTTP à l'API FastAPI avec les données à analyser.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-bolt"></i> Couche API — FastAPI</h3>
+          <p>FastAPI reçoit la requête, la valide automatiquement et la transmet à la logique métier.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-brain"></i> Couche IA — Python</h3>
+          <p>Le modèle IA (scikit-learn, TensorFlow, etc.) traite les données et produit un résultat (prédiction, score…).</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-database"></i> Couche Données — PyMySQL</h3>
+          <p>PyMySQL sauvegarde les résultats, les logs et les historiques dans la base de données MySQL.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-arrow-right-from-bracket"></i> Couche Sortie</h3>
+          <p>FastAPI retourne la réponse au client au format JSON, standard pour les échanges entre services.</p>
+        </div>
+      </div>
+
+      <!-- Schéma texte simple -->
+      <div class="schema">
+        <div class="schema-etape">Client</div>
+        <i class="fa-solid fa-arrow-right"></i>
+        <div class="schema-etape">FastAPI</div>
+        <i class="fa-solid fa-arrow-right"></i>
+        <div class="schema-etape">Modèle IA (Python)</div>
+        <i class="fa-solid fa-arrow-right"></i>
+        <div class="schema-etape">PyMySQL / MySQL</div>
+      </div>
+    </section>
+
+    <!-- Section 3 : Fonctionnement -->
+    <section id="fonctionnement">
+      <span class="numero">03</span>
+      <h2>Fonctionnement</h2>
+      <p>Voici comment les trois technologies travaillent ensemble, étape par étape :</p>
+
+      <ol>
+        <li>
+          <strong>Le client envoie une requête</strong> — une application envoie des données
+          (ex : texte, image, valeurs numériques) à l'URL du microservice via HTTP.
+        </li>
+        <li>
+          <strong>FastAPI reçoit et valide</strong> — FastAPI vérifie automatiquement que les
+          données reçues sont au bon format grâce à <em>Pydantic</em> (bibliothèque de validation
+          intégrée). Si quelque chose est incorrect, il renvoie une erreur claire.
+        </li>
+        <li>
+          <strong>Python exécute le modèle IA</strong> — les données validées sont transmises
+          au modèle d'IA (chargé en mémoire au démarrage du service). Le modèle produit un
+          résultat : une prédiction, une classification, un score de confiance…
+        </li>
+        <li>
+          <strong>PyMySQL enregistre en base</strong> — la requête reçue et le résultat produit
+          sont sauvegardés dans MySQL via PyMySQL pour garder un historique consultable.
+        </li>
+        <li>
+          <strong>FastAPI retourne la réponse</strong> — le résultat est renvoyé au client
+          en JSON en quelques millisecondes.
+        </li>
+      </ol>
+
+      <div class="encart-code">
+        <p class="code-titre"><i class="fa-solid fa-code"></i> Exemple d'un endpoint FastAPI simple</p>
+        <pre><code>from fastapi import FastAPI
+import pymysql
+
+app = FastAPI()
+
+@app.post("/predict")
+def predict(data: dict):
+    # 1. Appel du modèle IA
+    resultat = mon_modele.predict(data)
+
+    # 2. Sauvegarde en base MySQL
+    connexion = pymysql.connect(host="localhost",
+                                user="root",
+                                password="mdp",
+                                database="ma_base")
+    with connexion.cursor() as cursor:
+        cursor.execute("INSERT INTO logs VALUES (%s)", (resultat,))
+    connexion.commit()
+
+    # 3. Retour de la réponse
+    return {"prediction": resultat}</code></pre>
+      </div>
+    </section>
+
+    <!-- Section 4 : Avantages / Inconvénients -->
+    <section id="avantages">
+      <span class="numero">04</span>
+      <h2>Avantages &amp; Inconvénients</h2>
+
+      <div class="deux-colonnes">
+        <div class="colonne-avantage">
+          <h3><i class="fa-solid fa-circle-check"></i> Avantages</h3>
+          <ul>
+            <li><strong>Déploiement indépendant :</strong> on met à jour le microservice IA sans toucher au reste de l'application.</li>
+            <li><strong>FastAPI très performant :</strong> l'un des frameworks Python les plus rapides, avec documentation automatique générée.</li>
+            <li><strong>Scalabilité :</strong> si la demande augmente, on peut dupliquer uniquement ce service sans toucher aux autres.</li>
+            <li><strong>Python = écosystème IA riche :</strong> accès à toutes les bibliothèques IA (TensorFlow, PyTorch, scikit-learn…).</li>
+            <li><strong>PyMySQL simple :</strong> connexion et requêtes MySQL en quelques lignes de Python.</li>
+            <li><strong>Interopérabilité :</strong> l'API REST en JSON est utilisable par n'importe quel langage ou application.</li>
+          </ul>
+        </div>
+        <div class="colonne-inconvenient">
+          <h3><i class="fa-solid fa-circle-xmark"></i> Inconvénients</h3>
+          <ul>
+            <li><strong>Complexité :</strong> gérer plusieurs microservices demande une bonne organisation (réseau, logs, monitoring).</li>
+            <li><strong>Latence réseau :</strong> les appels entre services ajoutent un délai inexistant dans une architecture monolithique.</li>
+            <li><strong>PyMySQL synchrone :</strong> peut bloquer FastAPI lors de requêtes longues (il existe des alternatives asynchrones comme <em>aiomysql</em>).</li>
+            <li><strong>Gestion des erreurs :</strong> si un service tombe en panne, il faut prévoir des mécanismes de fallback.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 : Cas d'usage -->
+    <section id="usages">
+      <span class="numero">05</span>
+      <h2>Cas d'usage concrets</h2>
+      <p>Cette stack est utilisée dans de nombreuses situations réelles :</p>
+
+      <div class="cartes">
+        <div class="carte">
+          <h3><i class="fa-solid fa-comment-dots"></i> Analyse de sentiment</h3>
+          <p>Un microservice qui reçoit un texte (avis client, tweet) et retourne s'il est positif, négatif ou neutre.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-shield-halved"></i> Détection de fraude</h3>
+          <p>Analyse en temps réel des transactions bancaires pour détecter des comportements suspects.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-user-check"></i> Recommandation</h3>
+          <p>Suggère des produits ou contenus personnalisés à un utilisateur selon son historique.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-stethoscope"></i> Diagnostic médical</h3>
+          <p>Analyse des données patient (symptômes, résultats d'examen) pour suggérer un diagnostic probable.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-language"></i> Traduction / NLP</h3>
+          <p>Traitement automatique du langage : traduction, résumé de texte, extraction d'informations.</p>
+        </div>
+        <div class="carte">
+          <h3><i class="fa-solid fa-chart-line"></i> Prévision de ventes</h3>
+          <p>Prédit les ventes futures à partir de données historiques pour optimiser les stocks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6 : Importance pour un développeur -->
+    <section id="importance">
+      <span class="numero">06</span>
+      <h2>Importance pour un développeur</h2>
+      <p>
+        Maîtriser cette combinaison technologique est aujourd'hui un atout majeur sur le marché du travail :
+      </p>
+
+      <div class="type-bloc">
+        <div class="type-entete">
+          <span class="type-icone"><i class="fa-solid fa-briefcase"></i></span>
+          <div><h3>Compétence très recherchée</h3></div>
+        </div>
+        <p>
+          Les entreprises ont de plus en plus besoin d'intégrer l'IA dans leurs produits.
+          Savoir exposer un modèle IA via une API propre et performante est une compétence
+          clé pour tout développeur back-end ou data scientist en 2026.
+        </p>
+      </div>
+
+      <div class="type-bloc">
+        <div class="type-entete">
+          <span class="type-icone"><i class="fa-solid fa-gears"></i></span>
+          <div><h3>Passage du prototype à la production</h3></div>
+        </div>
+        <p>
+          Beaucoup de projets IA restent bloqués au stade du notebook Jupyter. FastAPI permet
+          de passer rapidement d'un modèle expérimental à un service utilisable en production,
+          accessible par d'autres équipes ou applications.
+        </p>
+      </div>
+
+      <div class="type-bloc">
+        <div class="type-entete">
+          <span class="type-icone"><i class="fa-solid fa-layer-group"></i></span>
+          <div><h3>Base pour des architectures modernes</h3></div>
+        </div>
+        <p>
+          Cette stack est la fondation de nombreuses architectures cloud modernes (Docker,
+          Kubernetes, CI/CD). Comprendre les microservices IA, c'est comprendre comment
+          fonctionnent les grandes plateformes technologiques d'aujourd'hui.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 7 : Conclusion -->
+    <section id="conclusion">
+      <span class="numero">07</span>
+      <h2>Conclusion</h2>
+      <p>
+        La combinaison <strong>Python 3 + FastAPI + PyMySQL</strong> représente une solution
+        moderne, efficace et accessible pour construire des microservices IA prêts pour la production.
+      </p>
+      <p>
+        FastAPI apporte la <strong>rapidité et la clarté</strong> du code API, Python offre
+        l'<strong>écosystème IA le plus riche</strong> du marché, et PyMySQL assure la
+        <strong>persistance des données</strong> de manière simple et fiable.
+      </p>
+      <p>
+        Pour un développeur débutant ou confirmé, maîtriser cette stack, c'est être capable
+        de transformer un modèle IA en un vrai service utilisable, maintenable et évolutif —
+        une compétence fondamentale dans le monde du développement logiciel en 2026.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Veille technologique</p>
+  </footer>
+
+</body>
+</html>
